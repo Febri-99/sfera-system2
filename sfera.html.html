@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Permohonan SFERA@UMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --forest-bg: #f1f8e9;
+            --ums-red: #d32f2f;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark-green);
+            border-color: var(--dark-green);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: var(--primary-green);
+            color: white;
+            border-color: var(--primary-green);
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--primary-green);
+            border: 1px solid var(--primary-green);
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .step.active .step-circle {
+            background-color: var(--primary-green);
+        }
+        
+        .step.completed .step-circle {
+            background-color: var(--light-green);
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .footer {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+        
+        .banner {
+            background: linear-gradient(rgba(46, 125, 50, 0.8), rgba(27, 94, 32, 0.9)), url('https://placehold.co/1200x400') center/cover;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Login Page Styles */
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+            margin: 2rem auto;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .login-body {
+            padding: 2rem;
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+        }
+        
+        .alert {
+            border-radius: 8px;
+        }
+        
+        .authorized-emails {
+            background: #e8f5e9;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--light-green);
+        }
+        
+        .authorized-emails h6 {
+            color: var(--dark-green);
+            margin-bottom: 0.75rem;
+        }
+        
+        .email-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .email-list li {
+            padding: 0.25rem 0;
+            font-size: 0.85rem;
+            color: #555;
+        }
+        
+        .email-list li:before {
+            content: "•";
+            color: var(--light-green);
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Admin Dashboard Styles */
+        .sidebar {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            border-right: 1px solid #dee2e6;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            padding: 1rem 0;
+        }
+        
+        .nav-link.active {
+            background-color: var(--primary-green);
+            color: white !important;
+        }
+        
+        .stat-card {
+            border-left: 4px solid var(--primary-green);
+        }
+        
+        .admin-content {
+            min-height: 100vh;
+        }
+        
+        /* Page switching */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Application Details Modal */
+        .modal-content {
+            border-radius: 10px;
+        }
+        
+        .modal-header {
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .step-indicator::before {
+                display: none;
+            }
+            
+            .step {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Visitor Frontend Page -->
+    <div id="visitor-page" class="page active">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center text-md-start">
+                        <img src="https://placehold.co/80x80/ffffff/2e7d32?text=UMS" alt="Logo UMS" class="img-fluid">
+                    </div>
+                    <div class="col-md-8 text-center">
+                        <h1><i class="fas fa-tree me-2"></i>SFERA@UMS</h1>
+                        <p class="mb-0">Sustainable Forest Education and Research Area</p>
+                        <p class="mb-0">Fakulti Perhutanan Tropika, Universiti Malaysia Sabah</p>
+                    </div>
+                    <div class="col-md-2 text-center text-md-end">
+                        <button class="btn btn-light" onclick="showPage('login-page')"><i class="fas fa-user-lock me-1"></i> Admin</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Banner -->
+        <section class="banner">
+            <div class="container">
+                <h2>Sistem Permohonan Penggunaan Kawasan SFERA</h2>
+                <p class="lead">Permohonan untuk penyelidikan, projek tahun akhir dan aktiviti amali pelajar</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-3 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-bars me-2"></i>Menu Utama
+                        </div>
+                        <div class="list-group list-group-flush">
+                            <button class="list-group-item list-group-item-action active">
+                                <i class="fas fa-file-alt me-2"></i>Permohonan Baru
+                            </button>
+                            <button class="list-group-item list-group-item-action">
+                                <i class="fas fa-history me-2"></i>Sejarah Permohonan
+                            </button>
+                            <button class="list-group-item list-group-item-action">
+                                <i class="fas fa-calendar-alt me-2"></i>Kalendar Penggunaan
+                            </button>
+                            <button class="list-group-item list-group-item-action">
+                                <i class="fas fa-info-circle me-2"></i>Panduan Permohonan
+                            </button>
+                            <button class="list-group-item list-group-item-action">
+                                <i class="fas fa-question-circle me-2"></i>FAQ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <i class="fas fa-info-circle me-2"></i>Maklumat
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2"><i class="fas fa-clock me-2 text-primary"></i>Masa Proses: 3-5 hari bekerja</p>
+                            <p class="mb-2"><i class="fas fa-exclamation-triangle me-2 text-warning"></i>Permohonan awal diperlukan</p>
+                            <p class="mb-0"><i class="fas fa-phone me-2 text-success"></i>Hubungi: 088-123456</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="col-lg-9">
+                    <!-- Application Type Selection -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-list-alt me-2"></i>Pilih Jenis Permohonan
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100 border-success">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-flask feature-icon"></i>
+                                            <h5 class="card-title">Penyelidikan & Projek Tahun Akhir</h5>
+                                            <p class="card-text">Untuk aktiviti penyelidikan saintifik, tesis, disertasi dan projek tahun akhir pelajar.</p>
+                                            <button class="btn btn-outline-success" onclick="showForm('research')">
+                                                <i class="fas fa-arrow-right me-1"></i>Mohon Sekarang
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100 border-primary">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-graduation-cap feature-icon"></i>
+                                            <h5 class="card-title">Aktiviti Amali Pelajar</h5>
+                                            <p class="card-text">Untuk aktiviti amali, lawatan lapangan dan aktiviti pembelajaran praktikal.</p>
+                                            <button class="btn btn-outline-primary" onclick="showForm('practical')">
+                                                <i class="fas fa-arrow-right me-1"></i>Mohon Sekarang
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Research Application Form -->
+                    <div id="research-form" class="form-section">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-flask me-2"></i>Permohonan Penyelidikan & Projek Tahun Akhir</span>
+                                <span class="badge bg-light text-dark">Langkah 1 dari 3</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="step-indicator">
+                                    <div class="step active">
+                                        <div class="step-circle">1</div>
+                                        <div>Maklumat Pemohon</div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-circle">2</div>
+                                        <div>Butiran Projek</div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-circle">3</div>
+                                        <div>Pengesahan</div>
+                                    </div>
+                                </div>
+
+                                <form id="researchApplicationForm">
+                                    <!-- Step 1: Applicant Information -->
+                                    <div id="step1" class="form-step active">
+                                        <h5><i class="fas fa-user me-2"></i>Maklumat Pemohon</h5>
+                                        <hr>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Nama Penuh *</label>
+                                                <input type="text" class="form-control" id="research-name" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">No. Matrik/No. Pekerja *</label>
+                                                <input type="text" class="form-control" id="research-id" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Kos *</label>
+                                                <select class="form-select" id="research-department" required>
+                                                    <option value="">Pilih Kos</option>
+                                                    <option>Ekologi dan Pengurusan Hidupan Liar</option>
+                                                    <option>Ekonomi dan Pentadbiran Hutan</option>
+                                                    <option>Perhutanan dan Pengurusan Hutan</option>
+                                                    <option>Teknologi Hasil Hutan</option>
+                                                    <option>Sains dan Teknologi Kayu</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Status *</label>
+                                                <select class="form-select" id="research-status" required>
+                                                    <option value="">Pilih Status</option>
+                                                    <option>Pelajar Sarjana Muda</option>
+                                                    <option>Pelajar Sarjana</option>
+                                                    <option>Pelajar Doktor Falsafah</option>
+                                                    <option>Staff Akademik</option>
+                                                    <option>Penyelidik</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Email *</label>
+                                                <input type="email" class="form-control" id="research-email" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">No. Telefon *</label>
+                                                <input type="tel" class="form-control" id="research-phone" required>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <div></div>
+                                            <button type="button" class="btn btn-primary" onclick="nextStep(1)">Seterusnya <i class="fas fa-arrow-right ms-1"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 2: Project Details -->
+                                    <div id="step2" class="form-step">
+                                        <h5><i class="fas fa-project-diagram me-2"></i>Butiran Projek</h5>
+                                        <hr>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Tajuk Projek/Penyelidikan *</label>
+                                                <input type="text" class="form-control" id="research-title" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Jenis Penyelidikan *</label>
+                                                <select class="form-select" id="research-type" required>
+                                                    <option value="">Pilih Jenis</option>
+                                                    <option>Ekologi Hutan</option>
+                                                    <option>Biodiversiti</option>
+                                                    <option>Pemuliharaan</option>
+                                                    <option>Perubahan Iklim</option>
+                                                    <option>Lain-lain</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Penyelia Projek (jika pelajar)</label>
+                                                <input type="text" class="form-control" id="research-supervisor">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Ringkasan Objektif Kajian *</label>
+                                                <textarea class="form-control" id="research-objectives" rows="3" required></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Kaedah Penyelidikan yang Akan Digunakan *</label>
+                                                <textarea class="form-control" id="research-methods" rows="3" required></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <button type="button" class="btn btn-secondary" onclick="prevStep(2)"><i class="fas fa-arrow-left me-1"></i> Sebelumnya</button>
+                                            <button type="button" class="btn btn-primary" onclick="nextStep(2)">Seterusnya <i class="fas fa-arrow-right ms-1"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 3: Usage Details -->
+                                    <div id="step3" class="form-step">
+                                        <h5><i class="fas fa-map-marker-alt me-2"></i>Butiran Penggunaan</h5>
+                                        <hr>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Tarikh Mula *</label>
+                                                <input type="date" class="form-control" id="research-start-date" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Tarikh Tamat *</label>
+                                                <input type="date" class="form-control" id="research-end-date" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Lokasi Spesifik dalam SFERA *</label>
+                                                <select class="form-select" id="research-location" required>
+                                                    <option value="">Pilih Lokasi</option>
+                                                    <option>Hutan Hujan Tropika</option>
+                                                    <option>Kawasan Tanah Runtuh</option>
+                                                    <option>Kolam Ekologi</option>
+                                                    <option>Kawasan Penanaman Semula</option>
+                                                    <option>Lain-lain</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Bilangan Peserta *</label>
+                                                <input type="number" class="form-control" id="research-participants" min="1" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Peralatan yang Akan Digunakan *</label>
+                                                <textarea class="form-control" id="research-equipment" rows="2" required></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Kesan Terhadap Alam Sekitar *</label>
+                                                <textarea class="form-control" id="research-impact" rows="2" required></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="research-consent" required>
+                                                    <label class="form-check-label" for="research-consent">
+                                                        Saya mengesahkan bahawa maklumat yang diberikan adalah benar dan saya akan mematuhi semua garis panduan SFERA.
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <button type="button" class="btn btn-secondary" onclick="prevStep(3)"><i class="fas fa-arrow-left me-1"></i> Sebelumnya</button>
+                                            <button type="submit" class="btn btn-success">Hantar Permohonan <i class="fas fa-paper-plane ms-1"></i></button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Practical Application Form -->
+                    <div id="practical-form" class="form-section">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-graduation-cap me-2"></i>Permohonan Aktiviti Amali Pelajar</span>
+                                <span class="badge bg-light text-dark">Langkah 1 dari 3</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="step-indicator">
+                                    <div class="step active">
+                                        <div class="step-circle">1</div>
+                                        <div>Maklumat Pemohon</div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-circle">2</div>
+                                        <div>Butiran Aktiviti</div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-circle">3</div>
+                                        <div>Pengesahan</div>
+                                    </div>
+                                </div>
+
+                                <form id="practicalApplicationForm">
+                                    <!-- Step 1: Applicant Information -->
+                                    <div id="pstep1" class="form-step active">
+                                        <h5><i class="fas fa-chalkboard-teacher me-2"></i>Maklumat Pemohon</h5>
+                                        <hr>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Nama Pensyarah Penanggungjawab *</label>
+                                                <input type="text" class="form-control" id="practical-lecturer" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">No. Pekerja *</label>
+                                                <input type="text" class="form-control" id="practical-staff-id" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Kos *</label>
+                                                <select class="form-select" id="practical-department" required>
+                                                    <option value="">Pilih Kos</option>
+                                                    <option>Ekologi dan Pengurusan Hidupan Liar</option>
+                                                    <option>Ekonomi dan Pentadbiran Hutan</option>
+                                                    <option>Perhutanan dan Pengurusan Hutan</option>
+                                                    <option>Teknologi Hasil Hutan</option>
+                                                    <option>Sains dan Teknologi Kayu</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Email *</label>
+                                                <input type="email" class="form-control" id="practical-email" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">No. Telefon *</label>
+                                                <input type="tel" class="form-control" id="practical-phone" required>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <div></div>
+                                            <button type="button" class="btn btn-primary" onclick="nextPStep(1)">Seterusnya <i class="fas fa-arrow-right ms-1"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 2: Activity Details -->
+                                    <div id="pstep2" class="form-step">
+                                        <h5><i class="fas fa-book me-2"></i>Butiran Aktiviti</h5>
+                                        <hr>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Kod Kursus *</label>
+                                                <input type="text" class="form-control" id="practical-course-code" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Nama Kursus *</label>
+                                                <input type="text" class="form-control" id="practical-course-name" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Tajuk Aktiviti Amali *</label>
+                                                <input type="text" class="form-control" id="practical-title" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Hasil Pembelajaran yang Dijangka *</label>
+                                                <textarea class="form-control" id="practical-outcomes" rows="3" required></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <button type="button" class="btn btn-secondary" onclick="prevPStep(2)"><i class="fas fa-arrow-left me-1"></i> Sebelumnya</button>
+                                            <button type="button" class="btn btn-primary" onclick="nextPStep(2)">Seterusnya <i class="fas fa-arrow-right ms-1"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 3: Activity Details -->
+                                    <div id="pstep3" class="form-step">
+                                        <h5><i class="fas fa-calendar-alt me-2"></i>Butiran Aktiviti</h5>
+                                        <hr>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Tarikh Aktiviti *</label>
+                                                <input type="date" class="form-control" id="practical-date" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Masa Aktiviti *</label>
+                                                <input type="time" class="form-control" id="practical-time" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Lokasi dalam SFERA *</label>
+                                                <select class="form-select" id="practical-location" required>
+                                                    <option value="">Pilih Lokasi</option>
+                                                    <option>Hutan Hujan Tropika</option>
+                                                    <option>Kawasan Tanah Runtuh</option>
+                                                    <option>Kolam Ekologi</option>
+                                                    <option>Kawasan Penanaman Semula</option>
+                                                    <option>Lain-lain</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Bilangan Pelajar *</label>
+                                                <input type="number" class="form-control" id="practical-students" min="1" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Aktiviti yang Akan Dijalankan *</label>
+                                                <textarea class="form-control" id="practical-activities" rows="2" required></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Peralatan yang Diperlukan *</label>
+                                                <textarea class="form-control" id="practical-equipment" rows="2" required></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label class="form-label">Langkah Keselamatan *</label>
+                                                <textarea class="form-control" id="practical-safety" rows="2" required></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="practical-consent" required>
+                                                    <label class="form-check-label" for="practical-consent">
+                                                        Saya mengesahkan bahawa maklumat yang diberikan adalah benar dan saya akan mematuhi semua garis panduan SFERA.
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <button type="button" class="btn btn-secondary" onclick="prevPStep(3)"><i class="fas fa-arrow-left me-1"></i> Sebelumnya</button>
+                                            <button type="submit" class="btn btn-success">Hantar Permohonan <i class="fas fa-paper-plane ms-1"></i></button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Application History -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-history me-2"></i>Sejarah Permohonan
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>No. Permohonan</th>
+                                            <th>Jenis</th>
+                                            <th>Tarikh Permohonan</th>
+                                            <th>Tarikh Aktiviti</th>
+                                            <th>Status</th>
+                                            <th>Tindakan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>APP-2023-001</td>
+                                            <td>Penyelidikan</td>
+                                            <td>15 Jun 2023</td>
+                                            <td>1-15 Julai 2023</td>
+                                            <td><span class="status-badge status-approved">Diluluskan</span></td>
+                                            <td><button class="btn btn-sm btn-outline-primary" onclick="viewApplication('APP-2023-001')">Lihat</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>APP-2023-002</td>
+                                            <td>Aktiviti Amali</td>
+                                            <td>20 Jun 2023</td>
+                                            <td>5 Julai 2023</td>
+                                            <td><span class="status-badge status-pending">Dalam Proses</span></td>
+                                            <td><button class="btn btn-sm btn-outline-primary" onclick="viewApplication('APP-2023-002')">Lihat</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>APP-2023-003</td>
+                                            <td>Projek Tahun Akhir</td>
+                                            <td>1 Julai 2023</td>
+                                            <td>10-20 Ogos 2023</td>
+                                            <td><span class="status-badge status-rejected">Ditolak</span></td>
+                                            <td><button class="btn btn-sm btn-outline-primary" onclick="viewApplication('APP-2023-003')">Lihat</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <h5><i class="fas fa-tree me-2"></i>SFERA@UMS</h5>
+                        <p>Sustainable Forest Education and Research Area</p>
+                        <p>Fakulti Perhutanan Tropika, Universiti Malaysia Sabah</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h5><i class="fas fa-map-marker-alt me-2"></i>Alamat</h5>
+                        <p>Lot 35, Jalan UMS, 88400 Kota Kinabalu, Sabah</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h5><i class="fas fa-phone me-2"></i>Hubungi Kami</h5>
+                        <p><i class="fas fa-phone me-2"></i>088-123456</p>
+                        <p><i class="fas fa-envelope me-2"></i>sfera@ums.edu.my</p>
+                    </div>
+                </div>
+                <hr class="bg-light">
+                <div class="text-center">
+                    <p>&copy; 2023 Universiti Malaysia Sabah. Hak Cipta Terpelihara.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Login Page -->
+    <div id="login-page" class="page">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <h2>Sistem Pentadbir SFERA@UMS</h2>
+                <p class="mb-0">Log masuk untuk akses panel pentadbiran</p>
+            </div>
+            
+            <div class="login-body">
+                <div id="loginForm">
+                    <div class="mb-4">
+                        <label class="form-label">Alamat Email</label>
+                        <input type="email" class="form-control" id="admin-email" placeholder="Masukkan email anda">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Kata Laluan</label>
+                        <input type="password" class="form-control" id="admin-password" placeholder="Masukkan kata laluan">
+                    </div>
+                    
+                    <div id="errorMessage" class="alert alert-danger d-none" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        <span id="errorText"></span>
+                    </div>
+                    
+                    <button class="btn btn-login w-100 text-white" onclick="login()">
+                        <i class="fas fa-sign-in-alt me-2"></i>Log Masuk
+                    </button>
+                    
+                    <button class="back-link mt-3 btn btn-link" onclick="showPage('visitor-page')">
+                        <i class="fas fa-arrow-left me-1"></i>Kembali ke laman utama
+                    </button>
+                    
+                    <div class="authorized-emails mt-4">
+                        <h6><i class="fas fa-lock me-2"></i>Akses Terhad untuk Email Berikut:</h6>
+                        <ul class="email-list">
+                            <li>admin@sfera.ums.edu.my</li>
+                            <li>pengarah@sfera.ums.edu.my</li>
+                            <li>penyelidik@sfera.ums.edu.my</li>
+                            <li>koordinator@sfera.ums.edu.my</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="successMessage" class="alert alert-success d-none" role="alert">
+                    <h5 class="alert-heading"><i class="fas fa-check-circle me-2"></i>Log Masuk Berjaya!</h5>
+                    <p>Anda akan dialihkan ke dashboard pentadbir dalam beberapa saat...</p>
+                    <div class="progress mt-3">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-info text-center p-3 bg-light">
+                <p class="mb-0">Sustainable Forest Education and Research Area</p>
+                <p class="mb-0">Fakulti Perhutanan Tropika, Universiti Malaysia Sabah</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Page -->
+    <div id="admin-page" class="page">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-md-3 col-lg-2 sidebar p-0">
+                    <div class="d-flex flex-column p-3">
+                        <div class="text-center mb-4">
+                            <h5 class="mt-3">Admin SFERA</h5>
+                            <p class="text-muted" id="admin-email-display">Pentadbir Sistem</p>
+                        </div>
+                        
+                        <ul class="nav nav-pills flex-column">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link active" onclick="setActiveTab('dashboard')">
+                                    <i class="fas fa-home me-2"></i>Dashboard
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="nav-link" onclick="setActiveTab('applications')">
+                                    <i class="fas fa-file-alt me-2"></i>Permohonan Baharu
+                                    <span class="badge bg-danger float-end" id="pending-count">5</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="nav-link" onclick="setActiveTab('approved')">
+                                    <i class="fas fa-check-circle me-2"></i>Permohonan Diluluskan
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="nav-link" onclick="setActiveTab('rejected')">
+                                    <i class="fas fa-times-circle me-2"></i>Permohonan Ditolak
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="nav-link" onclick="setActiveTab('calendar')">
+                                    <i class="fas fa-calendar-alt me-2"></i>Kalendar Penggunaan
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="nav-link" onclick="setActiveTab('reports')">
+                                    <i class="fas fa-chart-bar me-2"></i>Laporan
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="nav-link" onclick="setActiveTab('settings')">
+                                    <i class="fas fa-cog me-2"></i>Tetapan
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="nav-link text-danger" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Log Keluar
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-md-9 col-lg-10 admin-content p-0">
+                    <!-- Admin Header -->
+                    <div class="admin-header">
+                        <div class="container-fluid">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h2><i class="fas fa-tachometer-alt me-2"></i>Dashboard Pentadbir</h2>
+                                <div>
+                                    <span class="me-3"><i class="fas fa-bell me-1"></i> Notifikasi (<span id="notification-count">3</span>)</span>
+                                    <span><i class="fas fa-user me-1"></i> <span id="current-admin">Admin SFERA</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Tab -->
+                    <div id="dashboard-tab" class="admin-tab active">
+                        <div class="container-fluid mt-4">
+                            <div class="row">
+                                <div class="col-md-3 mb-4">
+                                    <div class="card stat-card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Permohonan Baharu</h5>
+                                            <h2 id="new-applications-count">5</h2>
+                                            <p class="text-muted">Menunggu kelulusan</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-4">
+                                    <div class="card stat-card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Diluluskan</h5>
+                                            <h2 id="approved-count">24</h2>
+                                            <p class="text-muted">Bulan ini</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-4">
+                                    <div class="card stat-card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Ditolak</h5>
+                                            <h2 id="rejected-count">3</h2>
+                                            <p class="text-muted">Bulan ini</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-4">
+                                    <div class="card stat-card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Aktiviti Aktif</h5>
+                                            <h2 id="active-activities">2</h2>
+                                            <p class="text-muted">Sedang berjalan</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Applications -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header d-flex justify-content-between">
+                                            <span><i class="fas fa-file-alt me-2"></i>Permohonan Terkini</span>
+                                            <button class="btn btn-sm btn-outline-primary" onclick="setActiveTab('applications')">Lihat Semua</button>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>No. Permohonan</th>
+                                                            <th>Jenis</th>
+                                                            <th>Pemohon</th>
+                                                            <th>Tarikh Permohonan</th>
+                                                            <th>Status</th>
+                                                            <th>Tindakan</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>APP-2023-015</td>
+                                                            <td>Penyelidikan</td>
+                                                            <td>Ahmad bin Hassan</td>
+                                                            <td>15 Oktober 2023</td>
+                                                            <td><span class="badge bg-warning">Baharu</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-primary" onclick="viewApplication('APP-2023-015')">Lihat</button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>APP-2023-014</td>
+                                                            <td>Aktiviti Amali</td>
+                                                            <td>Dr. Siti Aminah</td>
+                                                            <td>14 Oktober 2023</td>
+                                                            <td><span class="badge bg-warning">Baharu</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-primary" onclick="viewApplication('APP-2023-014')">Lihat</button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>APP-2023-013</td>
+                                                            <td>Projek Tahun Akhir</td>
+                                                            <td>Maryam binti Ali</td>
+                                                            <td>12 Oktober 2023</td>
+                                                            <td><span class="badge bg-success">Diluluskan</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-primary" onclick="viewApplication('APP-2023-013')">Lihat</button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Applications Tab -->
+                    <div id="applications-tab" class="admin-tab">
+                        <div class="container-fluid mt-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fas fa-file-alt me-2"></i>Permohonan Baharu
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>No. Permohonan</th>
+                                                    <th>Jenis</th>
+                                                    <th>Pemohon</th>
+                                                    <th>Tarikh Permohonan</th>
+                                                    <th>Status</th>
+                                                    <th>Tindakan</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>APP-2023-015</td>
+                                                    <td>Penyelidikan</td>
+                                                    <td>Ahmad bin Hassan</td>
+                                                    <td>15 Oktober 2023</td>
+                                                    <td><span class="badge bg-warning">Baharu</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-success me-1" onclick="approveApplication('APP-2023-015')">Lulus</button>
+                                                        <button class="btn btn-sm btn-danger me-1" onclick="rejectApplication('APP-2023-015')">Tolak</button>
+                                                        <button class="btn btn-sm btn-primary" onclick="viewApplication('APP-2023-015')">Lihat</button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>APP-2023-014</td>
+                                                    <td>Aktiviti Amali</td>
+                                                    <td>Dr. Siti Aminah</td>
+                                                    <td>14 Oktober 2023</td>
+                                                    <td><span class="badge bg-warning">Baharu</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-success me-1" onclick="approveApplication('APP-2023-014')">Lulus</button>
+                                                        <button class="btn btn-sm btn-danger me-1" onclick="rejectApplication('APP-2023-014')">Tolak</button>
+                                                        <button class="btn btn-sm btn-primary" onclick="viewApplication('APP-2023-014')">Lihat</button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Other tabs would be implemented similarly -->
+                    <div id="approved-tab" class="admin-tab">
+                        <div class="container-fluid mt-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fas fa-check-circle me-2"></i>Permohonan Diluluskan
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>No. Permohonan</th>
+                                                    <th>Jenis</th>
+                                                    <th>Pemohon</th>
+                                                    <th>Tarikh Permohonan</th>
+                                                    <th>Tarikh Kelulusan</th>
+                                                    <th>Tindakan</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>APP-2023-013</td>
+                                                    <td>Projek Tahun Akhir</td>
+                                                    <td>Maryam binti Ali</td>
+                                                    <td>12 Oktober 2023</td>
+                                                    <td>13 Oktober 2023</td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-primary" onclick="viewApplication('APP-2023-013')">Lihat</button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="rejected-tab" class="admin-tab">
+                        <div class="container-fluid mt-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fas fa-times-circle me-2"></i>Permohonan Ditolak
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>No. Permohonan</th>
+                                                    <th>Jenis</th>
+                                                    <th>Pemohon</th>
+                                                    <th>Tarikh Permohonan</th>
+                                                    <th>Tarikh Penolakan</th>
+                                                    <th>Sebab</th>
+                                                    <th>Tindakan</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>APP-2023-012</td>
+                                                    <td>Penyelidikan</td>
+                                                    <td>Ali bin Abu</td>
+                                                    <td>10 Oktober 2023</td>
+                                                    <td>11 Oktober 2023</td>
+                                                    <td>Kaedah penyelidikan tidak sesuai</td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-primary" onclick="viewApplication('APP-2023-012')">Lihat</button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="calendar-tab" class="admin-tab">
+                        <div class="container-fluid mt-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fas fa-calendar-alt me-2"></i>Kalendar Penggunaan SFERA
+                                </div>
+                                <div class="card-body">
+                                    <div id="calendar-placeholder">
+                                        <p>Kalendar penggunaan kawasan akan dipaparkan di sini.</p>
+                                        <div class="text-center">
+                                            <i class="fas fa-calendar fa-5x text-muted mb-3"></i>
+                                            <p class="text-muted">Sistem kalendar akan dipaparkan selepas pelaksanaan penuh</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="reports-tab" class="admin-tab">
+                        <div class="container-fluid mt-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fas fa-chart-bar me-2"></i>Laporan Penggunaan
+                                </div>
+                                <div class="card-body">
+                                    <div id="reports-placeholder">
+                                        <p>Graf dan laporan statistik penggunaan akan dipaparkan di sini.</p>
+                                        <div class="text-center">
+                                            <i class="fas fa-chart-pie fa-5x text-muted mb-3"></i>
+                                            <p class="text-muted">Sistem laporan akan dipaparkan selepas pelaksanaan penuh</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="settings-tab" class="admin-tab">
+                        <div class="container-fluid mt-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fas fa-cog me-2"></i>Tetapan Sistem
+                                </div>
+                                <div class="card-body">
+                                    <div id="settings-placeholder">
+                                        <p>Tetapan sistem pentadbiran akan dipaparkan di sini.</p>
+                                        <div class="text-center">
+                                            <i class="fas fa-cogs fa-5x text-muted mb-3"></i>
+                                            <p class="text-muted">Sistem tetapan akan dipaparkan selepas pelaksanaan penuh</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Detail Modal -->
+    <div class="modal fade" id="applicationModal" tabindex="-1" aria-labelledby="applicationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="applicationModalLabel">Butiran Permohonan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="application-details">
+                        <!-- Application details will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Show form based on selection
+        function showForm(type) {
+            document.getElementById('research-form').style.display = 'none';
+            document.getElementById('practical-form').style.display = 'none';
+            
+            if(type === 'research') {
+                document.getElementById('research-form').style.display = 'block';
+            } else if(type === 'practical') {
+                document.getElementById('practical-form').style.display = 'block';
+            }
+        }
+
+        // Research form navigation
+        function nextStep(step) {
+            document.getElementById('step' + step).classList.remove('active');
+            document.getElementById('step' + (step + 1)).classList.add('active');
+            
+            // Update step indicator
+            document.querySelectorAll('.step')[step - 1].classList.add('completed');
+            document.querySelectorAll('.step')[step].classList.add('active');
+        }
+
+        function prevStep(step) {
+            document.getElementById('step' + step).classList.remove('active');
+            document.getElementById('step' + (step - 1)).classList.add('active');
+            
+            // Update step indicator
+            document.querySelectorAll('.step')[step - 1].classList.remove('active');
+            document.querySelectorAll('.step')[step - 2].classList.add('active');
+        }
+
+        // Practical form navigation
+        function nextPStep(step) {
+            document.getElementById('pstep' + step).classList.remove('active');
+            document.getElementById('pstep' + (step + 1)).classList.add('active');
+            
+            // Update step indicator
+            document.querySelectorAll('.step')[step - 1].classList.add('completed');
+            document.querySelectorAll('.step')[step].classList.add('active');
+        }
+
+        function prevPStep(step) {
+            document.getElementById('pstep' + step).classList.remove('active');
+            document.getElementById('pstep' + (step - 1)).classList.add('active');
+            
+            // Update step indicator
+            document.querySelectorAll('.step')[step - 1].classList.remove('active');
+            document.querySelectorAll('.step')[step - 2].classList.add('active');
+        }
+
+        // Form submission
+        document.getElementById('researchApplicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const applicationData = {
+                type: 'research',
+                name: document.getElementById('research-name').value,
+                id: document.getElementById('research-id').value,
+                department: document.getElementById('research-department').value,
+                status: document.getElementById('research-status').value,
+                email: document.getElementById('research-email').value,
+                phone: document.getElementById('research-phone').value,
+                title: document.getElementById('research-title').value,
+                researchType: document.getElementById('research-type').value,
+                supervisor: document.getElementById('research-supervisor').value,
+                objectives: document.getElementById('research-objectives').value,
+                methods: document.getElementById('research-methods').value,
+                startDate: document.getElementById('research-start-date').value,
+                endDate: document.getElementById('research-end-date').value,
+                location: document.getElementById('research-location').value,
+                participants: document.getElementById('research-participants').value,
+                equipment: document.getElementById('research-equipment').value,
+                impact: document.getElementById('research-impact').value
+            };
+            
+            // In a real system, this would be sent to a server
+            console.log('Research Application Submitted:', applicationData);
+            
+            alert('Permohonan penyelidikan telah dihantar. Anda akan menerima notifikasi melalui email.');
+            this.reset();
+            showForm('');
+            
+            // Reset form steps
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById('step1').classList.add('active');
+            
+            // Reset step indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index === 0) step.classList.add('active');
+            });
+        });
+
+        document.getElementById('practicalApplicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const applicationData = {
+                type: 'practical',
+                lecturer: document.getElementById('practical-lecturer').value,
+                staffId: document.getElementById('practical-staff-id').value,
+                department: document.getElementById('practical-department').value,
+                email: document.getElementById('practical-email').value,
+                phone: document.getElementById('practical-phone').value,
+                courseCode: document.getElementById('practical-course-code').value,
+                courseName: document.getElementById('practical-course-name').value,
+                title: document.getElementById('practical-title').value,
+                outcomes: document.getElementById('practical-outcomes').value,
+                date: document.getElementById('practical-date').value,
+                time: document.getElementById('practical-time').value,
+                location: document.getElementById('practical-location').value,
+                students: document.getElementById('practical-students').value,
+                activities: document.getElementById('practical-activities').value,
+                equipment: document.getElementById('practical-equipment').value,
+                safety: document.getElementById('practical-safety').value
+            };
+            
+            // In a real system, this would be sent to a server
+            console.log('Practical Application Submitted:', applicationData);
+            
+            alert('Permohonan aktiviti amali telah dihantar. Anda akan menerima notifikasi melalui email.');
+            this.reset();
+            showForm('');
+            
+            // Reset form steps
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById('pstep1').classList.add('active');
+            
+            // Reset step indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index === 0) step.classList.add('active');
+            });
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show requested page
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Admin login functionality
+        const authorizedEmails = [
+            'admin@sfera.ums.edu.my',
+            'pengarah@sfera.ums.edu.my',
+            'penyelidik@sfera.ums.edu.my',
+            'koordinator@sfera.ums.edu.my'
+        ];
+        
+        const correctPassword = 'sfera123';
+        
+        function login() {
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            const loginForm = document.getElementById('loginForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Reset error message
+            errorMessage.classList.add('d-none');
+            
+            // Check if fields are empty
+            if (!email || !password) {
+                showError('Sila isi kedua-dua medan email dan kata laluan.');
+                return;
+            }
+            
+            // Check if email is in authorized list
+            if (!authorizedEmails.includes(email)) {
+                showError('Email tidak dibenarkan. Hanya email yang diberi kuasa boleh log masuk.');
+                return;
+            }
+            
+            // Check password
+            if (password !== correctPassword) {
+                showError('Kata laluan salah. Sila cuba lagi.');
+                return;
+            }
+            
+            // Login successful
+            loginForm.classList.add('d-none');
+            successMessage.classList.remove('d-none');
+            
+            // Set admin email display
+            document.getElementById('admin-email-display').textContent = email;
+            document.getElementById('current-admin').textContent = email.split('@')[0];
+            
+            // Simulate redirect to dashboard
+            setTimeout(() => {
+                showPage('admin-page');
+                successMessage.classList.add('d-none');
+                loginForm.classList.remove('d-none');
+                document.getElementById('admin-email').value = '';
+                document.getElementById('admin-password').value = '';
+            }, 2000);
+        }
+        
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            
+            errorText.textContent = message;
+            errorMessage.classList.remove('d-none');
+            
+            // Shake animation for error
+            errorMessage.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                errorMessage.style.animation = '';
+            }, 500);
+        }
+        
+        // Add shake animation for errors
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20%, 60% { transform: translateX(-5px); }
+                40%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Allow Enter key to submit form
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && document.getElementById('login-page').classList.contains('active')) {
+                login();
+            }
+        });
+        
+        // Admin dashboard functionality
+        function setActiveTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show requested tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Set active class on clicked nav link
+            event.target.classList.add('active');
+        }
+        
+        function logout() {
+            if (confirm('Adakah anda pasti ingin log keluar?')) {
+                showPage('visitor-page');
+            }
+        }
+        
+        // Application actions
+        function approveApplication(appId) {
+            if (confirm(`Adakah anda pasti ingin meluluskan permohonan ${appId}?`)) {
+                alert(`Permohonan ${appId} telah diluluskan.`);
+                // In a real system, this would update the database
+            }
+        }
+        
+        function rejectApplication(appId) {
+            const reason = prompt(`Sila berikan sebab penolakan untuk permohonan ${appId}:`);
+            if (reason !== null) {
+                alert(`Permohonan ${appId} telah ditolak dengan sebab: ${reason}`);
+                // In a real system, this would update the database
+            }
+        }
+        
+        function viewApplication(appId) {
+            // In a real system, this would fetch application details from the database
+            const applicationDetails = `
+                <h5>Butiran Permohonan: ${appId}</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Jenis Permohonan:</strong> ${appId.includes('015') ? 'Penyelidikan' : appId.includes('014') ? 'Aktiviti Amali' : 'Projek Tahun Akhir'}</p>
+                        <p><strong>Nama Pemohon:</strong> ${appId.includes('015') ? 'Ahmad bin Hassan' : appId.includes('014') ? 'Dr. Siti Aminah' : 'Maryam binti Ali'}</p>
+                        <p><strong>Email:</strong> ${appId.includes('015') ? 'ahmad@ums.edu.my' : appId.includes('014') ? 'siti@ums.edu.my' : 'maryam@ums.edu.my'}</p>
+                        <p><strong>No. Telefon:</strong> 012-3456789</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Tarikh Permohonan:</strong> ${appId.includes('015') ? '15 Oktober 2023' : appId.includes('014') ? '14 Oktober 2023' : '12 Oktober 2023'}</p>
+                        <p><strong>Lokasi:</strong> Hutan Hujan Tropika</p>
+                        <p><strong>Tarikh Aktiviti:</strong> ${appId.includes('015') ? '1-15 November 2023' : appId.includes('014') ? '5 November 2023' : '10-20 November 2023'}</p>
+                        <p><strong>Status:</strong> <span class="status-badge ${appId.includes('013') ? 'status-approved' : 'status-pending'}">${appId.includes('013') ? 'Diluluskan' : 'Dalam Proses'}</span></p>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <p><strong>Ringkasan:</strong></p>
+                    <p>Permohonan ini adalah untuk ${appId.includes('015') ? 'kajian biodiversiti flora dalam hutan hujan tropika' : appId.includes('014') ? 'aktiviti amali mengenai ekosistem kolam' : 'projek tahun akhir mengenai pemuliharaan tanah runtuh'}.</p>
+                </div>
+            `;
+            
+            document.getElementById('application-details').innerHTML = applicationDetails;
+            const modal = new bootstrap.Modal(document.getElementById('applicationModal'));
+            modal.show();
+        }
+        
+        // Initialize the system
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Sistem Permohonan SFERA@UMS dimuatkan');
+        });
+    </script>
+</body>
+</html>
